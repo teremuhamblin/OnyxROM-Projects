@@ -1,4 +1,5 @@
-# OnyxROM 7.0.2 — Samsung Galaxy A7 (2018)
+# OnyxROM 7.0.2
+### Samsung Galaxy A7 (2018)
 
 Ce dépôt rassemble des ressources pour le **Samsung Galaxy A7 (2018)**, nom de code **a7y18lte**. La cible demandée est **OnyxROM 7.0.2**, basée sur **One UI 7 / Android 15**.
 
