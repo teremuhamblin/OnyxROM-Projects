@@ -38,6 +38,10 @@ Après un clonage sans Git LFS, les fichiers volumineux peuvent apparaître sous
 - Ne mélangez pas les instructions GSI TrebleDroid avec celles d’OnyxROM. N’utilisez pas les fichiers de ce dépôt pour compléter l’installation d’OnyxROM sans confirmation explicite de son mainteneur.
 - Pour les recovery, le firmware et les autres ressources propres à l’appareil, consultez le [dépôt de ressources a7y18lte de Hari-Pi](https://github.com/Hari-Pi/a7y18lte-Resources).
 
-## Licence et responsabilité
+## Licence
 
-Consultez le fichier [`LICENSE`](LICENSE) et les conditions propres aux projets liés. Toute installation est effectuée à vos risques ; l’auteur de ce dépôt ne garantit ni la compatibilité ni l’absence de perte de données ou de dommages.
+Ce projet est distribué sous la **[Apache License 2.0](LICENSE)**.
+
+## Responsabilité
+
+Consultez les conditions propres aux projets liés. Toute installation est effectuée à vos risques ; l’auteur de ce dépôt ne garantit ni la compatibilité ni l’absence de perte de données ou de dommages.
