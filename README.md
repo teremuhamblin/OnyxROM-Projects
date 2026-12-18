@@ -1,13 +1,16 @@
 <div align="center">
 
 # 🚀 **ONYXROM // PROJECT OS**
-
 ### `Samsung Galaxy A7 (2018)` · `a7y18lte`
+
+---
 
 ![Platform](https://img.shields.io/badge/PLATFORM-ANDROID_15-0A84FF?style=for-the-badge&logo=android&logoColor=white)
 ![Interface](https://img.shields.io/badge/INTERFACE-ONE_UI_7-8A2BE2?style=for-the-badge&logo=samsung&logoColor=white)
 ![Target](https://img.shields.io/badge/TARGET-ONYXROM_7.0.2-FF2D55?style=for-the-badge)
 ![License](https://img.shields.io/badge/LICENSE-APACHE_2.0-30D158?style=for-the-badge)
+
+---
 
 [![Release](https://img.shields.io/badge/📦_ROM_RELEASE-XDA_FORUM-FF9F0A?style=for-the-badge)](https://xdaforums.com/t/rom-15-one-ui-7-0-a750f-fn-g-gn-onyxrom-7-0-2-for-galaxy-a7-2018.4810748/)
 [![Kernel](https://img.shields.io/badge/⚙️_HISTORIQUE-KERNEL-5E5CE6?style=for-the-badge)](https://github.com/Hari-Pi/kernel_samsung_a7y18lte)
