@@ -1,59 +1,43 @@
-# a7y18lte-TrebleDroid
+# OnyxROM 7.0.2 — Samsung Galaxy A7 (2018)
 
-GSI TrebleDroid (version **vndklite-vanilla**, utilisant le kernel propre à l'appareil) + kernel personnalisé pour le **Samsung Galaxy A7 (2018) — SM-A750GN / a7y18lte** (les variantes SM-A750F/FN/G/N/C partagent le même matériel).
+Ce dépôt rassemble des ressources pour le **Samsung Galaxy A7 (2018)**, nom de code **a7y18lte**. La cible demandée est **OnyxROM 7.0.2**, basée sur **One UI 7 / Android 15**.
 
-Les fichiers volumineux sont stockés avec **Git LFS** — il faut exécuter `git lfs install` avant de cloner ou de tirer (pull) le dépôt.
+> [!IMPORTANT]
+> **OnyxROM n’est pas actuellement incluse dans ce dépôt.** Les images présentes sont des fichiers historiques TrebleDroid et un kernel distinct ; elles ne constituent pas le paquet OnyxROM. Ne les flashez pas avec OnyxROM, sauf si l’auteur de la ROM confirme explicitement leur compatibilité.
 
-## Contenu
+## ROM de référence
 
-| Fichier | Source | Remarques |
+- **OnyxROM 7.0.2 — fil de publication et instructions officielles :** [XDA Developers](https://xdaforums.com/t/rom-15-one-ui-7-0-a750f-fn-g-gn-onyxrom-7-0-2-for-galaxy-a7-2018.4810748/)
+- Le titre du fil mentionne les variantes **SM-A750F, SM-A750FN, SM-A750G et SM-A750GN**. Vérifiez la liste de compatibilité et les prérequis détaillés dans le fil avant toute installation.
+- Téléchargez la ROM et suivez exclusivement les instructions de son mainteneur. Ce README ne remplace pas le guide officiel.
+
+## Fichiers actuellement présents
+
+| Chemin | Contenu actuel | Source / statut |
 |---|---|---|
-| `rom/system-td-arm64-ab-vndklite-vanilla.img.xz` | [TrebleDroid/treble_experimentations](https://github.com/TrebleDroid/treble_experimentations/releases/tag/ci-20250117) (tag `ci-20250117`, Android 15) | GSI arm64 A/B vndklite vanilla, environ 655 Mo compressé en `.xz` |
-| `kernel/boot.img` | [Hari-Pi/kernel_samsung_a7y18lte](https://github.com/Hari-Pi/kernel_samsung_a7y18lte/releases/tag/8570639315) (release `8570639315`) | Kernel personnalisé, à flasher sur la partition `boot` |
+| `rom/system-td-arm64-ab-vndklite-vanilla.img.xz` | GSI TrebleDroid arm64 A/B vndklite vanilla, Android 15 | [Release TrebleDroid `ci-20250117`](https://github.com/TrebleDroid/treble_experimentations/releases/tag/ci-20250117). **Ce n’est pas OnyxROM.** |
+| `kernel/boot.img` | Image de démarrage/kernel personnalisé (environ 32 MiB) | [Release Hari-Pi `8570639315`](https://github.com/Hari-Pi/kernel_samsung_a7y18lte/releases/tag/8570639315). Compatibilité avec OnyxROM non établie ici. |
 
-Ressources de référence (recovery TWRP/PBRP, désactivation de dm-verity/force-encrypt, ROM stock dé-googlisée, guides détaillés) :
-👉 [https://github.com/Hari-Pi/a7y18lte-Resources](https://github.com/Hari-Pi/a7y18lte-Resources)
+Ces deux fichiers sont conservés à titre de ressources historiques et restent distincts d’OnyxROM. Le dépôt ne fournit pas encore d’archive OnyxROM vérifiée.
 
-## Installation (résumé d'après le guide de Hari-Pi)
+## Cloner le dépôt
 
-> ⚠️ **Sauvegardez toutes vos données avant de flasher.** Ces étapes peuvent entraîner une perte de données et peuvent annuler la garantie.
+Les images volumineuses sont suivies avec **Git LFS**. Installez Git LFS avant le clonage pour récupérer les fichiers complets :
 
-### Cas 1 : L'appareil tourne sous OneUI stock
+```bash
+git lfs install
+git clone https://github.com/teremuhamblin/VanillaIMG.git
+```
 
-1. Mettez à jour le firmware de l'appareil vers la dernière version (voir [samfw.com](https://samfw.com/)).
-2. Flashez la ROM stock dé-googlisée (si nécessaire) — voir le dépôt de référence ci-dessus.
-3. Accédez au mode recovery (appareil éteint : maintenez **Power + Volume Up** ; ou maintenez **Power + Volume Down** puis passez à **Power + Volume Up** lorsque l'écran s'éteint).
-4. Flashez **disable dm-verity/force-encrypt** depuis le dépôt de référence.
-5. Flashez le GSI + le kernel en suivant les étapes communes ci-dessous.
+Après un clonage sans Git LFS, les fichiers volumineux peuvent apparaître sous forme de pointeurs texte ; consultez la [documentation Git LFS](https://git-lfs.com/) pour les récupérer.
 
-### Cas 2 : L'appareil tourne sous LineageOS 18.1 (déjà un GSI/Treble) ← votre cas
+## Précautions
 
-Pas besoin de revenir au stock. Il suffit de :
+- Vérifiez précisément le modèle de l’appareil et les prérequis de la version choisie avant de flasher.
+- Effectuez une sauvegarde complète : le flashage et le formatage peuvent effacer les données, provoquer un appareil inutilisable ou annuler la garantie.
+- Ne mélangez pas les instructions GSI TrebleDroid avec celles d’OnyxROM. N’utilisez pas les fichiers de ce dépôt pour compléter l’installation d’OnyxROM sans confirmation explicite de son mainteneur.
+- Pour les recovery, le firmware et les autres ressources propres à l’appareil, consultez le [dépôt de ressources a7y18lte de Hari-Pi](https://github.com/Hari-Pi/a7y18lte-Resources).
 
-1. Accéder au recovery (TWRP) : appareil éteint, maintenez **Power + Volume Up**.
-2. Flashez `kernel/boot.img` sur la partition **Boot** (recovery → Install → Install Image, ou `fastboot flash boot kernel/boot.img`). Le nouveau kernel est nécessaire pour le GSI Android 15.
-3. Flashez le nouveau GSI sur **System** (étapes 5–6 ci-dessous).
-4. **Wipe → Factory Reset (Format Data)** — obligatoire lors du passage d'Android 11 à Android 15 afin d'éviter un bootloop dû aux différences de chiffrement/data.
-5. Redémarrez le système.
+## Licence et responsabilité
 
-### Étapes communes (flash du GSI)
-
-1. Extrayez la ROM : `xz -d rom/system-td-arm64-ab-vndklite-vanilla.img.xz` → vous obtenez le fichier `system-td-arm64-ab-vndklite-vanilla.img`.
-2. Dans le recovery, choisissez **Install** → sélectionnez le fichier `.img` → choisissez la partition **System** pour le flash.
-3. (Si ce n'est pas déjà fait ci-dessus) Flashez `kernel/boot.img` sur la partition **Boot**.
-4. Redémarrez le système. Le premier démarrage peut être long.
-
-## Remarques
-
-- La version `vndklite` nécessite le kernel de l'appareil (étape 7) — si l'appareil photo ou le lecteur d'empreintes digitales ne fonctionnent pas, cela vient du kernel ; flashez alors le bon fichier `boot.img` fourni.
-- Le curseur de luminosité peut être défectueux sur les GSI Android 11+ : allez dans **Settings → PHH Treble Settings → Misc Features → Backlight** et activez les options de rétroéclairage (backlight).
-- La dernière version de Magisk sur a7y18lte doit être mise à niveau via l'application (voir les détails dans le dépôt de référence).
-
-## Licence / responsabilité
-
-Utilisation à vos propres risques. Consultez le disclaimer dans le dépôt de référence.
-
-Citations :
-[1] Release android_15.0.0_r9 ci-20250117 · TrebleDroid/treble_experimentations https://github.com/TrebleDroid/treble_experimentations/releases/tag/ci-20250117
-
-[2] GitHub - Hari-Pi/a7y18lte-Resources: This repository provides ... https://github.com/Hari-Pi/a7y18lte-Resources
+Consultez le fichier [`LICENSE`](LICENSE) et les conditions propres aux projets liés. Toute installation est effectuée à vos risques ; l’auteur de ce dépôt ne garantit ni la compatibilité ni l’absence de perte de données ou de dommages.
